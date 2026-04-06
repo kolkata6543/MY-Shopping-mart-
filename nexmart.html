@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXMART — Everything. Everywhere.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a28;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0eff8;
+    --muted: #6b6a80;
+    --accent: #7c6bff;
+    --accent2: #ff6b6b;
+    --accent3: #6bffd8;
+    --accent4: #ffd56b;
+    --glow: rgba(124,107,255,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo span { color: var(--accent2); -webkit-text-fill-color: var(--accent2); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.45rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    width: 180px;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+
+  .btn-nav {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-nav:hover { opacity: 0.85; transform: scale(0.98); }
+
+  .cart-icon {
+    position: relative;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1.2rem;
+    transition: color 0.2s;
+  }
+
+  .cart-icon:hover { color: var(--text); }
+
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 60% at 30% 20%, rgba(124,107,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(107,255,216,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 60% 10%, rgba(255,107,107,0.08) 0%, transparent 60%);
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(124,107,255,0.12);
+    border: 1px solid rgba(124,107,255,0.3);
+    color: var(--accent);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero h1 .line2 {
+    background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #6049e0);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px var(--glow);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px var(--glow); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--surface); border-color: rgba(255,255,255,0.2); }
+
+  /* STATS STRIP */
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    animation: fadeIn 1s ease 0.5s both;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1rem 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .see-all {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+
+  .see-all:hover { color: var(--text); border-color: var(--muted); }
+
+  /* CATEGORIES GRID */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: inherit;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.2);
+    background: var(--surface2);
+  }
+
+  .cat-card:hover::before { opacity: 1; }
+
+  .cat-emoji { font-size: 2.2rem; display: block; margin-bottom: 0.8rem; }
+
+  .cat-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+  }
+
+  .cat-count {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Category colors */
+  .cat-fashion { --cat-color: #ff6b9d; }
+  .cat-food { --cat-color: #ffd56b; }
+  .cat-mobile { --cat-color: var(--accent); }
+  .cat-auto { --cat-color: #6bffd8; }
+  .cat-music { --cat-color: #c56bff; }
+  .cat-home { --cat-color: #6b9dff; }
+  .cat-sports { --cat-color: #ff9d6b; }
+  .cat-beauty { --cat-color: #ff6bc5; }
+
+  .cat-card:hover .cat-emoji { filter: drop-shadow(0 0 12px var(--cat-color, var(--accent))); }
+
+  /* FEATURED PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .product-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .wishlist-btn {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    background: rgba(10,10,15,0.7);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .wishlist-btn:hover { background: rgba(255,107,107,0.2); }
+
+  .product-info { padding: 1.2rem; }
+
+  .product-cat {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .stars { color: var(--accent4); font-size: 0.75rem; }
+  .rating-num { font-size: 0.78rem; color: var(--muted); }
+
+  .product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .product-price-old {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 0.4rem;
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.45rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .add-btn:hover { opacity: 0.85; transform: scale(0.96); }
+
+  /* SECTOR SHOWCASES */
+  .sector-showcase {
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .sector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .sector-grid.reverse { direction: rtl; }
+  .sector-grid.reverse > * { direction: ltr; }
+
+  .sector-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 3rem;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sector-visual::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    opacity: 0.12;
+    filter: blur(60px);
+  }
+
+  .sector-fashion .sector-visual::before { background: #ff6b9d; }
+  .sector-food .sector-visual::before { background: #ffd56b; }
+  .sector-mobile .sector-visual::before { background: var(--accent); }
+  .sector-auto .sector-visual::before { background: #6bffd8; }
+  .sector-music .sector-visual::before { background: #c56bff; }
+
+  .sector-emoji-bg {
+    font-size: 8rem;
+    position: absolute;
+    right: 2rem; bottom: 1rem;
+    opacity: 0.15;
+    filter: blur(2px);
+    transform: rotate(-10deg);
+  }
+
+  .sector-product-mini {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    transition: border-color 0.2s;
+  }
+
+  .sector-product-mini:hover { border-color: rgba(255,255,255,0.2); }
+
+  .mini-emoji { font-size: 1.8rem; }
+
+  .mini-info { flex: 1; }
+  .mini-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .mini-price { font-size: 0.82rem; color: var(--muted); }
+
+  .mini-add {
+    background: rgba(124,107,255,0.15);
+    border: 1px solid rgba(124,107,255,0.3);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .mini-add:hover { background: rgba(124,107,255,0.3); }
+
+  .sector-content { padding: 2rem; }
+
+  .sector-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+  }
+
+  .sector-fashion .sector-tag { background: rgba(255,107,157,0.1); color: #ff6b9d; border: 1px solid rgba(255,107,157,0.3); }
+  .sector-food .sector-tag { background: rgba(255,213,107,0.1); color: #ffd56b; border: 1px solid rgba(255,213,107,0.3); }
+  .sector-mobile .sector-tag { background: rgba(124,107,255,0.1); color: var(--accent); border: 1px solid rgba(124,107,255,0.3); }
+  .sector-auto .sector-tag { background: rgba(107,255,216,0.1); color: #6bffd8; border: 1px solid rgba(107,255,216,0.3); }
+  .sector-music .sector-tag { background: rgba(197,107,255,0.1); color: #c56bff; border: 1px solid rgba(197,107,255,0.3); }
+
+  .sector-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .sector-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .sector-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .item-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* MUSIC ROYALTIES */
+  .music-royalty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .royalty-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .royalty-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197,107,255,0.4);
+  }
+
+  .royalty-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c56bff, #7c6bff, #6bffd8);
+  }
+
+  .royalty-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .royalty-cover {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c56bff, #7c6bff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .royalty-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .royalty-artist { font-size: 0.8rem; color: var(--muted); }
+
+  .royalty-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .r-stat { background: var(--surface2); border-radius: 10px; padding: 0.6rem 0.8rem; }
+  .r-stat-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #c56bff;
+  }
+  .r-stat-label { font-size: 0.68rem; color: var(--muted); margin-top: 0.1rem; }
+
+  .royalty-bar {
+    background: var(--surface2);
+    border-radius: 50px;
+    height: 6px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+
+  .royalty-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #c56bff, #7c6bff);
+    transition: width 1s ease;
+  }
+
+  .royalty-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  /* AUTOMOTIVE */
+  .auto-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .auto-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(107,255,216,0.3);
+  }
+
+  .auto-img {
+    height: 180px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .auto-img::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--surface), transparent);
+  }
+
+  .auto-info { padding: 1.2rem; }
+
+  .auto-specs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0.6rem 0 0.8rem;
+  }
+
+  .spec-chip {
+    background: rgba(107,255,216,0.08);
+    border: 1px solid rgba(107,255,216,0.2);
+    color: #6bffd8;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* DEALS BANNER */
+  .deals-banner {
+    margin: 0 3rem;
+    background: linear-gradient(135deg, #1a1428, #120f1f);
+    border: 1px solid rgba(124,107,255,0.3);
+    border-radius: 28px;
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .deals-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,107,255,0.2), transparent 60%);
+    pointer-events: none;
+  }
+
+  .deals-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .deals-content p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+
+  .timer-group { display: flex; gap: 1rem; flex-shrink: 0; }
+
+  .timer-box {
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    min-width: 70px;
+  }
+
+  .timer-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent3);
+    line-height: 1;
+  }
+
+  .timer-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+
+  /* BRANDS */
+  .brands-strip {
+    padding: 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brands-label {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .brands-row {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+
+  .brand-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: -0.02em;
+    transition: color 0.2s;
+    cursor: default;
+    white-space: nowrap;
+  }
+
+  .brand-item:hover { color: rgba(255,255,255,0.4); }
+
+  /* FOOTER */
+  footer {
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-top: 0.8rem;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .footer-badges { display: flex; gap: 0.8rem; }
+  .f-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 2000;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform: translateX(120%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 0.88rem;
+  }
+
+  .toast.show { transform: translateX(0); }
+
+  .toast-icon { font-size: 1.2rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #6bffd8;
+    animation: pulse 1.5s ease infinite;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .sector-grid { grid-template-columns: 1fr; }
+    .sector-grid.reverse { direction: ltr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .deals-banner { flex-direction: column; margin: 0 1.5rem; padding: 2rem; }
+    .timer-group { justify-content: center; }
+    .stats-strip { gap: 0; }
+    .stat { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">NEX<span>MART</span></div>
+  <ul class="nav-links">
+    <li><a href="#fashion">Fashion</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#mobile">Mobile</a></li>
+    <li><a href="#auto">Automotive</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#deals">Deals</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="Search anything...">
+    </div>
+    <div class="cart-icon" onclick="showToast('🛒 Cart opened!')">
+      🛒
+      <div class="cart-badge" id="cartCount">0</div>
+    </div>
+    <button class="btn-nav" onclick="showToast('👋 Welcome to NexMart!')">Sign In</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">
+    <div class="live-dot"></div>
+    Now live — 8 Sectors, 1 Platform
+  </div>
+  <h1>
+    Shop Every<br>
+    <span class="line2">Universe.</span>
+  </h1>
+  <p>Fashion. Food. Phones. Cars. Music rights. All under one intelligent roof. NexMart is the future of multi-sector commerce.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.querySelector('.categories-section').scrollIntoView({behavior:'smooth'})">Explore Sectors</button>
+    <button class="btn-outline" onclick="showToast('🎁 Checking today\'s deals...')">Today's Deals</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-num">8+</div>
+    <div class="stat-label">Sectors</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2.4M</div>
+    <div class="stat-label">Products</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">180+</div>
+    <div class="stat-label">Countries</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">48hr</div>
+    <div class="stat-label">Fast Delivery</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Avg Rating</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Browse All</div>
+      <div class="section-title">Shop by Sector</div>
+    </div>
+    <a href="#" class="see-all">View all sectors →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card cat-fashion" onclick="document.querySelector('#fashion').scrollIntoView({behavior:'smooth'})">
+      <span class="cat-emoji">👗</span>
+      <div class="cat-name">Fashion</div>
+      <div class="cat-count">420K+ items</div>
+    </div>
+    <div class="cat-card cat-food" onclick="document.querySelector('#food').scrollIntoView({behavior:'smooth'})">
+      <span class="cat-emoji">🍜</span>
+      <div class="cat-name">Food & Gourmet</div>
+      <div class="cat-count">180K+ items</div>
+    </div>
+    <div class="cat-card cat-mobile" onclick="document.querySelector('#mobile').scrollIntoView({behavior:'smooth'})">
+      <span class="cat-emoji">📱</span>
+      <div class="cat-name">Mobile & Tech</div>
+      <div class="cat-count">95K+ items</div>
+    </div>
+    <div class="cat-card cat-auto" onclick="document.querySelector('#auto').scrollIntoView({behavior:'smooth'})">
+      <span class="cat-emoji">🚗</span>
+      <div class="cat-name">Automotive</div>
+      <div class="cat-count">310K+ items</div>
+    </div>
+    <div class="cat-card cat-music" onclick="document.querySelector('#music').scrollIntoView({behavior:'smooth'})">
+      <span class="cat-emoji">🎵</span>
+      <div class="cat-name">Music Rights</div>
+      <div class="cat-count">12K+ royalties</div>
+    </div>
+    <div class="cat-card cat-home">
+      <span class="cat-emoji">🛋️</span>
+      <div class="cat-name">Home & Living</div>
+      <div class="cat-count">240K+ items</div>
+    </div>
+    <div class="cat-card cat-sports">
+      <span class="cat-emoji">⚽</span>
+      <div class="cat-name">Sports & Fitness</div>
+      <div class="cat-count">160K+ items</div>
+    </div>
+    <div class="cat-card cat-beauty">
+      <span class="cat-emoji">💄</span>
+      <div class="cat-name">Beauty & Wellness</div>
+      <div class="cat-count">200K+ items</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section>
+  <div class="section-header">
+    <div>
+      <div class="section-label">Trending Now</div>
+      <div class="section-title">Top Picks Across Sectors</div>
+    </div>
+    <a href="#" class="see-all">View all →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #1a1428, #0f0f18);">
+        👗
+        <div class="product-badge">HOT</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Fashion</div>
+        <div class="product-name">Silk Flow Dress – Midnight Edition</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9 (2.1k)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹3,499</span><span class="product-price-old">₹5,999</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #1a1500, #0f0f00);">
+        📱
+        <div class="product-badge">NEW</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Mobile & Tech</div>
+        <div class="product-name">Nexus Ultra 15 Pro – 200MP Beast</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.8 (8.4k)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹89,999</span><span class="product-price-old">₹1,09,999</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #0f1a0f, #001000);">
+        🍣
+        <div class="product-badge">FRESH</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Food & Gourmet</div>
+        <div class="product-name">Premium Japanese Sashimi Box – 500g</div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-num">4.7 (580)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹2,199</span><span class="product-price-old">₹2,799</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #00141a, #000a0f);">
+        🎸
+        <div class="product-badge">RARE</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Music Royalties</div>
+        <div class="product-name">Classic Rock Catalogue – 30% Share</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">5.0 (14)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹4,80,000</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #0a0a1a, #050510);">
+        🚘
+        <div class="product-badge">DEAL</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Automotive</div>
+        <div class="product-name">Carbon Fibre Hood – Universal Fit</div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-num">4.6 (340)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹42,000</span><span class="product-price-old">₹58,000</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: linear-gradient(135deg, #1a0010, #0f0008);">
+        👟
+        <div class="product-badge">LIMITED</div>
+        <div class="wishlist-btn">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Fashion</div>
+        <div class="product-name">AeroStep V2 Sneakers – Galaxy Collab</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9 (1.2k)</span>
+        </div>
+        <div class="product-bottom">
+          <div><span class="product-price">₹12,999</span><span class="product-price-old">₹18,000</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEALS BANNER -->
+<div class="deals-banner" id="deals">
+  <div class="deals-content">
+    <h2>⚡ Flash Sale — Up to 70% Off</h2>
+    <p>Massive cross-sector discounts. Electronics, fashion, gourmet food, automotive parts — everything is on the clock. Don't miss out.</p>
+    <button class="btn-primary" style="margin-top: 1.2rem;" onclick="showToast('🔥 Redirecting to flash sale...')">Shop Flash Sale</button>
+  </div>
+  <div class="timer-group">
+    <div class="timer-box">
+      <div class="timer-num" id="t-hr">08</div>
+      <div class="timer-label">Hours</div>
+    </div>
+    <div class="timer-box">
+      <div class="timer-num" id="t-min">34</div>
+      <div class="timer-label">Minutes</div>
+    </div>
+    <div class="timer-box">
+      <div class="timer-num" id="t-sec">22</div>
+      <div class="timer-label">Seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- FASHION SECTOR -->
+<section class="sector-showcase sector-fashion" id="fashion">
+  <div class="section-label" style="margin-bottom:2rem">Sector 01</div>
+  <div class="sector-grid">
+    <div class="sector-visual">
+      <div class="sector-emoji-bg">👗</div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">👗</div>
+        <div class="mini-info">
+          <div class="mini-name">Linen Blazer – Champagne</div>
+          <div class="mini-price">₹4,299 · Women's Fashion</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">👔</div>
+        <div class="mini-info">
+          <div class="mini-name">Slim Fit Oxford Shirt</div>
+          <div class="mini-price">₹1,899 · Men's Fashion</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">👜</div>
+        <div class="mini-info">
+          <div class="mini-name">Vegan Leather Tote Bag</div>
+          <div class="mini-price">₹3,499 · Accessories</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+    </div>
+    <div class="sector-content">
+      <div class="sector-tag">Fashion & Apparel</div>
+      <h2>Dress the World. Your Way.</h2>
+      <p>From streetwear to haute couture, menswear to kids clothing — our fashion sector spans 420,000+ curated pieces from 1,800+ brands across the globe.</p>
+      <div class="sector-items">
+        <span class="item-chip">Women's Wear</span>
+        <span class="item-chip">Men's Wear</span>
+        <span class="item-chip">Kids Fashion</span>
+        <span class="item-chip">Accessories</span>
+        <span class="item-chip">Footwear</span>
+        <span class="item-chip">Luxury</span>
+        <span class="item-chip">Sustainable</span>
+      </div>
+      <button class="btn-primary" onclick="showToast('👗 Opening Fashion sector...')">Explore Fashion</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD SECTOR -->
+<section class="sector-showcase sector-food" id="food" style="background: rgba(255,213,107,0.02)">
+  <div class="section-label" style="margin-bottom:2rem">Sector 02</div>
+  <div class="sector-grid reverse">
+    <div class="sector-visual">
+      <div class="sector-emoji-bg">🍜</div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">🫒</div>
+        <div class="mini-info">
+          <div class="mini-name">Cold-Press Extra Virgin Olive Oil</div>
+          <div class="mini-price">₹899 · Gourmet Pantry</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">🍫</div>
+        <div class="mini-info">
+          <div class="mini-name">Belgian Dark Chocolate Box</div>
+          <div class="mini-price">₹1,299 · Confectionery</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">☕</div>
+        <div class="mini-info">
+          <div class="mini-name">Single Origin Ethiopian Coffee</div>
+          <div class="mini-price">₹749 · Beverages</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+    </div>
+    <div class="sector-content">
+      <div class="sector-tag">Food & Gourmet</div>
+      <h2>Farm to Cart. World on a Plate.</h2>
+      <p>Artisan cheeses from France, spices from Kerala, wagyu from Japan, cold-brew from Colombia. Our gourmet food sector brings the world's finest flavours to your doorstep.</p>
+      <div class="sector-items">
+        <span class="item-chip">Gourmet Pantry</span>
+        <span class="item-chip">Fresh Produce</span>
+        <span class="item-chip">Bakery</span>
+        <span class="item-chip">Beverages</span>
+        <span class="item-chip">Organic</span>
+        <span class="item-chip">International Cuisine</span>
+      </div>
+      <button class="btn-primary" onclick="showToast('🍜 Opening Food sector...')">Explore Food</button>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE SECTOR -->
+<section class="sector-showcase sector-mobile" id="mobile">
+  <div class="section-label" style="margin-bottom:2rem">Sector 03</div>
+  <div class="sector-grid">
+    <div class="sector-visual">
+      <div class="sector-emoji-bg">📱</div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">📱</div>
+        <div class="mini-info">
+          <div class="mini-name">Nexus Ultra 15 Pro – 512GB</div>
+          <div class="mini-price">₹89,999 · Smartphones</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">🎧</div>
+        <div class="mini-info">
+          <div class="mini-name">SoundSphere ANC Earbuds Pro</div>
+          <div class="mini-price">₹12,499 · Audio</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+      <div class="sector-product-mini">
+        <div class="mini-emoji">⌚</div>
+        <div class="mini-info">
+          <div class="mini-name">Vertex Smart Watch Ultra</div>
+          <div class="mini-price">₹24,999 · Wearables</div>
+        </div>
+        <button class="mini-add" onclick="addToCart(this)">Add</button>
+      </div>
+    </div>
+    <div class="sector-content">
+      <div class="sector-tag">Mobile & Technology</div>
+      <h2>Power in Your Pocket.</h2>
+      <p>Flagship smartphones, ultra-thin laptops, cutting-edge wearables, and every accessory imaginable. Tech that keeps up with your ambition.</p>
+      <div class="sector-items">
+        <span class="item-chip">Smartphones</span>
+        <span class="item-chip">Laptops</span>
+        <span class="item-chip">Tablets</span>
+        <span class="item-chip">Wearables</span>
+        <span class="item-chip">Audio</span>
+        <span class="item-chip">Gaming</span>
+        <span class="item-chip">Smart Home</span>
+      </div>
+      <button class="btn-primary" onclick="showToast('📱 Opening Tech sector...')">Explore Mobile & Tech</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMOTIVE SECTOR -->
+<section class="sector-showcase sector-auto" id="auto" style="background: rgba(107,255,216,0.02)">
+  <div class="section-label" style="margin-bottom:2rem">Sector 04</div>
+  <div class="section-header">
+    <div>
+      <div class="section-label">Automotive Universe</div>
+      <div class="section-title">Drive the Future</div>
+    </div>
+    <a href="#" class="see-all">All automotive →</a>
+  </div>
+  <div class="products-grid">
+    <div class="auto-card">
+      <div class="auto-img">🚗</div>
+      <div class="auto-info">
+        <div class="product-cat" style="color:#6bffd8">Parts & Accessories</div>
+        <div class="product-name" style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem">Brembo Performance Brake Kit</div>
+        <div class="auto-specs">
+          <span class="spec-chip">Universal</span>
+          <span class="spec-chip">OEM Grade</span>
+          <span class="spec-chip">6-Piston</span>
+        </div>
+        <div class="product-bottom">
+          <span class="product-price">₹38,500</span>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-img">🏎️</div>
+      <div class="auto-info">
+        <div class="product-cat" style="color:#6bffd8">Performance</div>
+        <div class="product-name" style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem">ECU Tuning Kit – Stage 3</div>
+        <div class="auto-specs">
+          <span class="spec-chip">+45 BHP</span>
+          <span class="spec-chip">Plug & Play</span>
+        </div>
+        <div class="product-bottom">
+          <span class="product-price">₹62,000</span>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-img">🔧</div>
+      <div class="auto-info">
+        <div class="product-cat" style="color:#6bffd8">Maintenance</div>
+        <div class="product-name" style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem">Mobil 1 Synthetic Engine Oil – 5L</div>
+        <div class="auto-specs">
+          <span class="spec-chip">0W-40</span>
+          <span class="spec-chip">Full Synthetic</span>
+        </div>
+        <div class="product-bottom">
+          <span class="product-price">₹4,200</span>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-img">⚡</div>
+      <div class="auto-info">
+        <div class="product-cat" style="color:#6bffd8">EV Accessories</div>
+        <div class="product-name" style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem">Level 2 Home EV Charger – 22kW</div>
+        <div class="auto-specs">
+          <span class="spec-chip">WiFi</span>
+          <span class="spec-chip">OCPP</span>
+          <span class="spec-chip">IP65</span>
+        </div>
+        <div class="product-bottom">
+          <span class="product-price">₹28,999</span>
+          <button class="add-btn" onclick="addToCart(this)">+ Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC ROYALTIES SECTOR -->
+<section class="sector-showcase sector-music" id="music">
+  <div class="section-label" style="margin-bottom:0.5rem">Sector 05 — Exclusive</div>
+  <div class="section-header">
+    <div>
+      <div class="section-title">Music Royalties Marketplace</div>
+      <p style="color:var(--muted);margin-top:.5rem;font-size:.9rem">Own a share of music catalogues. Earn passive royalty income every quarter.</p>
+    </div>
+    <a href="#" class="see-all">All listings →</a>
+  </div>
+  <div class="music-royalty-grid">
+
+    <div class="royalty-card">
+      <div class="royalty-top">
+        <div class="royalty-cover">🎸</div>
+        <div class="royalty-info">
+          <h3>Classic Rock Archive Vol.1</h3>
+          <div class="royalty-artist">Multi-Artist Catalogue · 1970–1995</div>
+        </div>
+      </div>
+      <div class="royalty-stats">
+        <div class="r-stat">
+          <div class="r-stat-val">₹2.4L/yr</div>
+          <div class="r-stat-label">Annual Royalty</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val">30%</div>
+          <div class="r-stat-label">Share Available</div>
+        </div>
+      </div>
+      <div class="royalty-bar-label"><span>Funding Progress</span><span>78%</span></div>
+      <div class="royalty-bar"><div class="royalty-bar-fill" style="width:78%"></div></div>
+      <button class="btn-primary" style="width:100%;margin-top:.5rem;font-size:.82rem;padding:.6rem" onclick="addToCart(this)">Invest ₹4,80,000</button>
+    </div>
+
+    <div class="royalty-card">
+      <div class="royalty-top">
+        <div class="royalty-cover" style="background:linear-gradient(135deg,#ff6b9d,#c56bff)">🎤</div>
+        <div class="royalty-info">
+          <h3>Indie Pop Hits 2018–2023</h3>
+          <div class="royalty-artist">Curated Indie Catalogue · 240 Songs</div>
+        </div>
+      </div>
+      <div class="royalty-stats">
+        <div class="r-stat">
+          <div class="r-stat-val">₹85K/yr</div>
+          <div class="r-stat-label">Annual Royalty</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val">15%</div>
+          <div class="r-stat-label">Share Available</div>
+        </div>
+      </div>
+      <div class="royalty-bar-label"><span>Funding Progress</span><span>45%</span></div>
+      <div class="royalty-bar"><div class="royalty-bar-fill" style="width:45%"></div></div>
+      <button class="btn-primary" style="width:100%;margin-top:.5rem;font-size:.82rem;padding:.6rem" onclick="addToCart(this)">Invest ₹1,40,000</button>
+    </div>
+
+    <div class="royalty-card">
+      <div class="royalty-top">
+        <div class="royalty-cover" style="background:linear-gradient(135deg,#6bffd8,#7c6bff)">🎹</div>
+        <div class="royalty-info">
+          <h3>Bollywood Gold 1990–2010</h3>
+          <div class="royalty-artist">Film Music Catalogue · 800+ Songs</div>
+        </div>
+      </div>
+      <div class="royalty-stats">
+        <div class="r-stat">
+          <div class="r-stat-val">₹5.2L/yr</div>
+          <div class="r-stat-label">Annual Royalty</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val">10%</div>
+          <div class="r-stat-label">Share Available</div>
+        </div>
+      </div>
+      <div class="royalty-bar-label"><span>Funding Progress</span><span>92%</span></div>
+      <div class="royalty-bar"><div class="royalty-bar-fill" style="width:92%"></div></div>
+      <button class="btn-primary" style="width:100%;margin-top:.5rem;font-size:.82rem;padding:.6rem;background:linear-gradient(135deg,#c56bff,#7c6bff)" onclick="addToCart(this)">Invest ₹8,60,000</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-strip">
+  <div class="brands-label">Trusted Partners & Brands</div>
+  <div class="brands-row">
+    <span class="brand-item">SAMSUNG</span>
+    <span class="brand-item">ZARA</span>
+    <span class="brand-item">TESLA</span>
+    <span class="brand-item">SONY</span>
+    <span class="brand-item">NESTLÉ</span>
+    <span class="brand-item">APPLE</span>
+    <span class="brand-item">BOSE</span>
+    <span class="brand-item">GUCCI</span>
+    <span class="brand-item">BOSCH</span>
+    <span class="brand-item">UNIVERSAL</span>
+    <span class="brand-item">NIKE</span>
+    <span class="brand-item">BMW</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">NEX<span>MART</span></div>
+      <p>The world's most ambitious multi-sector e-commerce platform. Everything from fashion to royalties, all in one place.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sectors</h4>
+      <a href="#">Fashion & Apparel</a>
+      <a href="#">Food & Gourmet</a>
+      <a href="#">Mobile & Tech</a>
+      <a href="#">Automotive</a>
+      <a href="#">Music Royalties</a>
+      <a href="#">Home & Living</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About NexMart</a>
+      <a href="#">Careers</a>
+      <a href="#">Press Room</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Investor Relations</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Centre</a>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">Seller Hub</a>
+      <a href="#">Affiliate Program</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Twitter / X</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Discord Community</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NexMart Technologies Pvt. Ltd. All rights reserved.</span>
+    <div class="footer-badges">
+      <span class="f-badge">🔒 SSL Secure</span>
+      <span class="f-badge">🇮🇳 Made in India</span>
+      <span class="f-badge">♻️ Carbon Neutral</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+  // CART
+  let cartCount = 0;
+
+  function addToCart(btn) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast('✅ Added to cart!');
+    btn.textContent = '✓ Added';
+    btn.style.background = '#2a2a3a';
+    setTimeout(() => {
+      btn.textContent = btn.textContent.includes('Invest') ? btn.getAttribute('data-orig') || btn.textContent : '+ Cart';
+      btn.style.background = '';
+    }, 1500);
+  }
+
+  // TOAST
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const [icon, ...rest] = msg.split(' ');
+    document.getElementById('toastIcon').textContent = icon;
+    document.getElementById('toastMsg').textContent = rest.join(' ');
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // COUNTDOWN TIMER
+  let total = 8 * 3600 + 34 * 60 + 22;
+  setInterval(() => {
+    total = Math.max(0, total - 1);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    document.getElementById('t-hr').textContent = String(h).padStart(2,'0');
+    document.getElementById('t-min').textContent = String(m).padStart(2,'0');
+    document.getElementById('t-sec').textContent = String(s).padStart(2,'0');
+  }, 1000);
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .cat-card, .royalty-card, .auto-card, .sector-showcase').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // WISHLIST TOGGLE
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#ff6b6b' : '';
+      showToast(btn.textContent === '♥' ? '♥ Added to wishlist!' : '🗑️ Removed from wishlist');
+    });
+  });
+</script>
+</body>
+</html>
